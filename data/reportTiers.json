@@ -1,0 +1,112 @@
+{
+  "tiers": [
+    {
+      "id": "just-warming-up",
+      "minWpm": 0,
+      "maxWpm": 20,
+      "minAccuracy": 0,
+      "maxAccuracy": 100,
+      "title": "Just warming up",
+      "subtext": "Every fast typer started here. Focus on accuracy first and speed will follow naturally."
+    },
+    {
+      "id": "finding-your-rhythm",
+      "minWpm": 21,
+      "maxWpm": 35,
+      "minAccuracy": 0,
+      "maxAccuracy": 84,
+      "title": "Finding your rhythm",
+      "subtext": "Speed is there but sync is not quite yet. A few more rounds will fix that."
+    },
+    {
+      "id": "steady-hands",
+      "minWpm": 21,
+      "maxWpm": 35,
+      "minAccuracy": 85,
+      "maxAccuracy": 100,
+      "title": "Steady hands",
+      "subtext": "Solid accuracy at this pace. The next step is trusting yourself to go a little faster."
+    },
+    {
+      "id": "picking-up-pace",
+      "minWpm": 36,
+      "maxWpm": 50,
+      "minAccuracy": 0,
+      "maxAccuracy": 84,
+      "title": "Picking up pace",
+      "subtext": "Nice speed, but slips crept in. Ease off slightly and let your accuracy catch up."
+    },
+    {
+      "id": "solid-typist",
+      "minWpm": 36,
+      "maxWpm": 50,
+      "minAccuracy": 85,
+      "maxAccuracy": 94,
+      "title": "Solid typist",
+      "subtext": "Comfortable pace with reliable accuracy. You are well past the beginner stage and it shows."
+    },
+    {
+      "id": "sharp-and-clean",
+      "minWpm": 36,
+      "maxWpm": 50,
+      "minAccuracy": 95,
+      "maxAccuracy": 100,
+      "title": "Sharp and clean",
+      "subtext": "Fast hands and barely any mistakes. That combination means your muscle memory is doing the work."
+    },
+    {
+      "id": "gaining-momentum",
+      "minWpm": 51,
+      "maxWpm": 70,
+      "minAccuracy": 0,
+      "maxAccuracy": 84,
+      "title": "Gaining momentum",
+      "subtext": "Typing quickly but accuracy is lagging. Reel it in slightly and the errors will drop."
+    },
+    {
+      "id": "quick-and-capable",
+      "minWpm": 51,
+      "maxWpm": 70,
+      "minAccuracy": 85,
+      "maxAccuracy": 94,
+      "title": "Quick and capable",
+      "subtext": "Impressive speed and dependable accuracy. Most typists never reach this zone, so enjoy it."
+    },
+    {
+      "id": "elite-precision",
+      "minWpm": 51,
+      "maxWpm": 70,
+      "minAccuracy": 95,
+      "maxAccuracy": 100,
+      "title": "Elite precision",
+      "subtext": "Fast, controlled, and clean. Your fingers know where to go before your brain finishes the word."
+    },
+    {
+      "id": "blazing-but-loose",
+      "minWpm": 71,
+      "maxWpm": 999,
+      "minAccuracy": 0,
+      "maxAccuracy": 84,
+      "title": "Blazing but a little loose",
+      "subtext": "Serious speed, almost reckless in the best way. Bring accuracy up and you will be unstoppable."
+    },
+    {
+      "id": "professional-grade",
+      "minWpm": 71,
+      "maxWpm": 999,
+      "minAccuracy": 85,
+      "maxAccuracy": 94,
+      "title": "Professional grade",
+      "subtext": "Speed and control that shows up in real jobs, not just typing games. Excellent work."
+    },
+    {
+      "id": "flawless-and-fast",
+      "minWpm": 71,
+      "maxWpm": 999,
+      "minAccuracy": 95,
+      "maxAccuracy": 100,
+      "title": "Flawless and fast",
+      "subtext": "Top tier speed with almost no mistakes. This run belongs at the top of a leaderboard."
+    }
+  ]
+}

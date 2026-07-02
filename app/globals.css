@@ -1,26 +1,94 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+/* ─── Tailwind v4 theme ───────────────────────────────────────────────────
+   Define hex values directly in @theme so Tailwind owns them and emits
+   correct static values — no CSS variable indirection, no self-ref loops.
+   Use `inline` only for font (which must stay as a var for inheritance).
+──────────────────────────────────────────────────────────────────────────── */
+@theme {
+  /* Two-state reveal */
+  --color-typed:         #000000;
+  --color-untyped:       #9797a0;
+
+  /* Card gradient */
+  --color-card-start:    #f1f1f1;
+  --color-card-end:      #ffffff;
+
+  /* Page background */
+  --color-bg:            #ffffff;
+
+  /* Timer bar placeholder */
+  --color-bar-fill:      #f5f5f5;
+
+  /* Accents */
+  --color-accent-green:  #48b02c;
+  --color-accent-red:    #d80027;
+  --color-accent-yellow: #c9a227;
+  --color-accent-blue:   #3c95f0;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  /* Font must use inline so it inherits at runtime */
+  --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI",
+    Roboto, sans-serif;
+  --font-rounded: ui-rounded, -apple-system, BlinkMacSystemFont, "SF Pro Rounded",
+    "Segoe UI", Roboto, sans-serif;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+/* ─── Runtime-swappable CSS variables ────────────────────────────────────
+   These sit outside @theme so JS can change them at runtime (e.g. dot
+   color shifts to green on win). Components reference --dot-color directly.
+──────────────────────────────────────────────────────────────────────────── */
+:root {
+  --dot-color: #d4d4d8;
+}
+
+/* ─── Username input placeholder color ───────────────────────────────────── */
+#username::placeholder {
+  color: var(--color-untyped);
+  font-family: var(--font-rounded);
+  font-weight: 500;
+}
+
+/* ─── Base styles ─────────────────────────────────────────────────────────── */
+html,
+body {
+  height: 100%;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background-color: #ffffff;
+  color: #000000;
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI",
+    Roboto, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/*
+  .dot-bg — uses the real SVG file directly as a background image.
+
+  The SVG (public/dotbackground.svg) is a single 1434×476 image — not a
+  repeating tile — so we use background-size: 100% auto (full width, natural
+  height) with no repeat, positioned at the bottom of the container.
+
+  Note: --dot-color cannot recolor a static SVG background-image the normal
+  way. If win/lose color reactivity is needed later, switch to an inline <svg>
+  component (using currentColor or fill attribute driven by JS) instead of a
+  background-image approach.
+*/
+.dot-bg {
+  background-image: url('/dotbackground.svg');
+  background-repeat: no-repeat;
+  /* Scale SVG to full container width; height scales proportionally. */
+  background-size: 100% auto;
+  /* Anchor to the bottom so dots appear in the lower portion of the page. */
+  background-position: bottom center;
+  /*
+    Fade: transparent at top of the SVG → opaque at bottom.
+    The SVG itself already starts partway down when anchored to the bottom,
+    so the mask adds a soft fade-in from the top edge of where dots begin.
+  */
+  mask-image: linear-gradient(to bottom, transparent 50%, black 100%);
+  -webkit-mask-image: linear-gradient(to bottom, transparent 50%, black 100%);
 }
