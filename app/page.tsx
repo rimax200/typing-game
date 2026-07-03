@@ -7,8 +7,10 @@ import HelloLoop from "@/components/setup/HelloLoop";
 import SetupCard from "@/components/setup/SetupCard";
 import GameTypingView from "@/components/game/GameTypingView";
 import ResultCard from "@/components/result/ResultCard";
+import LeaderboardScreen from "@/components/leaderboard/LeaderboardScreen";
+import { useBackgroundMusic } from "@/hooks/useBackgroundMusic";
 
-type Screen = "setup" | "game" | "result";
+type Screen = "setup" | "game" | "result" | "leaderboard";
 
 /**
  * CSS dot-grid background covering the bottom half of the page.
@@ -72,10 +74,19 @@ const gamePageStyle: React.CSSProperties = {
 export default function Home() {
   const [screen, setScreen] = useState<Screen>("setup");
   const [infoHovered, setInfoHovered] = useState(false);
+  const [leaderboardHovered, setLeaderboardHovered] = useState(false);
   const pace = useGameStore((s) => s.pace);
+
+  useBackgroundMusic(screen !== "game");
 
   const goToGame = useCallback(() => setScreen("game"), []);
   const goToResult = useCallback(() => setScreen("result"), []);
+  const goToLeaderboard = useCallback(() => setScreen("leaderboard"), []);
+  const goToSetup = useCallback(() => setScreen("setup"), []);
+
+  if (screen === "leaderboard") {
+    return <LeaderboardScreen onBack={goToSetup} />;
+  }
 
   if (screen === "game") {
     return (
@@ -90,7 +101,7 @@ export default function Home() {
     return (
       <main style={pageStyle}>
         <DotLayer />
-        <ResultCard onPlayAgain={() => setScreen("setup")} />
+        <ResultCard onPlayAgain={goToSetup} />
       </main>
     );
   }
@@ -98,6 +109,67 @@ export default function Home() {
   return (
     <main style={{ ...pageStyle, position: "relative" }}>
       <DotLayer />
+      {/* Leaderboard button */}
+      <div
+        style={{ position: "absolute", top: 41.5, left: 37 }}
+        onMouseEnter={() => setLeaderboardHovered(true)}
+        onMouseLeave={() => setLeaderboardHovered(false)}
+      >
+        <button
+          type="button"
+          aria-label="Leaderboard"
+          onClick={goToLeaderboard}
+          style={{
+            width: 65,
+            height: 65,
+            borderRadius: 161.031,
+            border: "2.415px solid #ffffff",
+            backdropFilter: "blur(8.462px)",
+            WebkitBackdropFilter: "blur(8.462px)",
+            boxShadow:
+              "8.462px 8.462px 27.26px 0px rgba(43,81,177,0.2), 0px 20.934px 38.647px 0px rgba(0,0,0,0.16)",
+            background: "transparent",
+            cursor: "pointer",
+            display: "flex",
+            alignItems: "center",
+            justifyContent: "center",
+            padding: 0,
+          }}
+        >
+          <Image src="/icon-leaderboard.svg" alt="" width={39} height={39} />
+        </button>
+
+        {leaderboardHovered && (
+          <div
+            style={{
+              position: "absolute",
+              top: 75,
+              left: 0,
+              backgroundColor: "#ffffff",
+              border: "2px solid #cfe4ff",
+              borderRadius: 14,
+              padding: "14px 20px",
+              boxShadow:
+                "0px 12.902px 28.671px 0px rgba(0,0,0,0.1), 0px 51.607px 51.607px 0px rgba(0,0,0,0.09)",
+              whiteSpace: "nowrap",
+              zIndex: 10,
+            }}
+          >
+            <span
+              style={{
+                fontFamily: "var(--font-rounded)",
+                fontSize: 16,
+                fontWeight: 600,
+                color: "#0e0e0e",
+                lineHeight: 1.2,
+              }}
+            >
+              Leaderboard
+            </span>
+          </div>
+        )}
+      </div>
+
       {/* Info button + hover modal */}
       <div
         style={{ position: "absolute", top: 41.5, right: 37 }}

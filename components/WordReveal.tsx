@@ -5,12 +5,15 @@ export interface WordRevealProps {
   text: string;
   /** Characters at index < revealedCount render as typed (black); rest are pending (gray). */
   revealedCount: number;
+  /** Index within this component's text that should render red (wrong keystroke). */
+  errorIndex?: number;
   className?: string;
 }
 
 export default function WordReveal({
   text,
   revealedCount,
+  errorIndex,
   className,
 }: WordRevealProps) {
   return (
@@ -23,14 +26,19 @@ export default function WordReveal({
       // Preserve whitespace so spaces never collapse between characters.
       style={{ whiteSpace: "pre-wrap", wordBreak: "break-word" }}
     >
-      {Array.from(text).map((char, i) => (
-        <span
-          key={i}
-          className={i < revealedCount ? "text-typed" : "text-untyped"}
-        >
-          {char}
-        </span>
-      ))}
+      {Array.from(text).map((char, i) => {
+        const className =
+          i === errorIndex
+            ? "text-[var(--color-accent-red)]"
+            : i < revealedCount
+            ? "text-typed"
+            : "text-untyped";
+        return (
+          <span key={i} className={className}>
+            {char}
+          </span>
+        );
+      })}
     </span>
   );
 }

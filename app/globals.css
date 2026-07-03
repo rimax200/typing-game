@@ -25,6 +25,12 @@
   --color-accent-red:    #d80027;
   --color-accent-yellow: #c9a227;
   --color-accent-blue:   #3c95f0;
+
+  /* Leaderboard card */
+  --color-lb-row:        #8882a0;
+  --color-lb-border:     #8882a0;
+  --color-lb-grad-start: rgb(116, 93, 144);
+  --color-lb-grad-end:   rgb(51, 52, 72);
 }
 
 @theme inline {
@@ -48,6 +54,50 @@
   color: var(--color-untyped);
   font-family: var(--font-rounded);
   font-weight: 500;
+}
+
+/* ─── Disable default browser text-selection/drag behavior ─────────────────
+   This is a game, not a document — nothing should look "selectable" or
+   "draggable" the way plain webpage text/images do by default. Real form
+   inputs (typing capture field, username field) are explicitly excluded
+   below so they keep normal, expected input behavior.
+──────────────────────────────────────────────────────────────────────────── */
+* {
+  -webkit-user-select: none;
+  -moz-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none; /* prevents iOS long-press callout/copy menu */
+}
+
+img,
+svg {
+  -webkit-user-drag: none;
+  user-drag: none;
+  pointer-events: none; /* decorative — clicks bubble to parent buttons/containers */
+}
+
+input,
+textarea {
+  -webkit-user-select: text;
+  -moz-user-select: text;
+  user-select: text;
+}
+
+/* ─── Skeleton shimmer animation ─────────────────────────────────────────── */
+@keyframes shimmer {
+  0%   { background-position: -400px 0; }
+  100% { background-position:  400px 0; }
+}
+
+.skeleton-shimmer {
+  background: linear-gradient(90deg, rgba(255,255,255,0.15) 25%, rgba(255,255,255,0.35) 50%, rgba(255,255,255,0.15) 75%);
+  background-size: 800px 100%;
+  animation: shimmer 1.5s infinite linear;
+}
+
+/* ─── Hide scrollbar inside leaderboard card ─────────────────────────────── */
+.lb-scroll::-webkit-scrollbar {
+  display: none;
 }
 
 /* ─── Base styles ─────────────────────────────────────────────────────────── */

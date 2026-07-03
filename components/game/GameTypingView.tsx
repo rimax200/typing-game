@@ -8,30 +8,6 @@ import GameTimer from "@/components/game/GameTimer";
 import { useTypingGame } from "@/hooks/useTypingGame";
 import type { Pace } from "@/store/useGameStore";
 
-// Must match LineScroller's LINE_HEIGHT constant.
-// Derived: 68px font × 1.1 line-height = 74.8 → 75px.
-const LINE_HEIGHT = 75;
-// Must match LineScroller's default wordsPerLine (5).
-const WORDS_PER_LINE = 5;
-
-function getActiveLine(
-  text: string,
-  typedIndex: number
-): { lineText: string; charOffset: number } {
-  const words = text.split(" ");
-  let offset = 0;
-
-  for (let i = 0; i < words.length; i += WORDS_PER_LINE) {
-    const chunk = words.slice(i, i + WORDS_PER_LINE).join(" ");
-    const chunkEnd = offset + chunk.length;
-    if (typedIndex <= chunkEnd) {
-      return { lineText: chunk, charOffset: typedIndex - offset };
-    }
-    offset += chunk.length + (i + WORDS_PER_LINE < words.length ? 1 : 0);
-  }
-
-  return { lineText: "", charOffset: 0 };
-}
 
 /*
   KeyboardScaler measures its container and the Keyboard's natural rendered
@@ -173,10 +149,6 @@ export default function GameTypingView({ pace, onFinished }: GameTypingViewProps
     [handleInput, inputRef]
   );
 
-  const { lineText, charOffset } = getActiveLine(text, typedIndex);
-  const errorChar = lineText[charOffset] ?? "";
-  const prefixSpaces = " ".repeat(charOffset);
-
   return (
     /*
       Shared 1440px container — matches the Figma artboard reference width.
@@ -230,44 +202,11 @@ export default function GameTypingView({ pace, onFinished }: GameTypingViewProps
         */}
         <div style={{ width: "100%", maxWidth: "62.5%", position: "relative" }}>
           {/* LineScroller: LINE_HEIGHT already encodes the 110% line-height */}
-          <div style={{ position: "relative" }}>
-            <LineScroller text={text} revealedCount={typedIndex} />
-
-            {/* Error overlay — aligned to the scroller */}
-            {isError && errorChar && (
-              <div
-                aria-hidden="true"
-                style={{
-                  position: "absolute",
-                  top: 0,
-                  left: 0,
-                  right: 0,
-                  height: LINE_HEIGHT,
-                  display: "flex",
-                  alignItems: "center",
-                  pointerEvents: "none",
-                  overflow: "hidden",
-                }}
-              >
-                <span
-                  style={{
-                    fontFamily: "var(--font-sans)",
-                    fontSize: 68,
-                    fontWeight: 500,
-                    lineHeight: 1,
-                    letterSpacing: "-0.025em",
-                    whiteSpace: "pre",
-                    color: "transparent",
-                  }}
-                >
-                  {prefixSpaces}
-                  <span style={{ color: "var(--color-accent-red)" }}>
-                    {errorChar}
-                  </span>
-                </span>
-              </div>
-            )}
-          </div>
+          <LineScroller
+            text={text}
+            revealedCount={typedIndex}
+            errorIndex={isError ? typedIndex : undefined}
+          />
         </div>
       </div>
 

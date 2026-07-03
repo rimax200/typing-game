@@ -6,6 +6,8 @@ import { generateGameText } from "@/lib/generateGameText";
 import { PACE_DURATION_SECONDS, WORD_COUNT } from "@/lib/paceConfig";
 import { useGameStore } from "@/store/useGameStore";
 import type { Pace } from "@/store/useGameStore";
+import { saveScoreToLeaderboard } from "@/lib/saveScoreToLeaderboard";
+import { playTypeClick, playErrorSound } from "@/lib/typingSounds";
 
 export interface TypingGameState {
   /** Full generated text for this session. */
@@ -32,6 +34,8 @@ export interface TypingGameState {
 
 export function useTypingGame(pace: Pace): TypingGameState {
   const setResult = useGameStore((s) => s.setResult);
+  const username = useGameStore((s) => s.username);
+  const country = useGameStore((s) => s.country);
   const duration = pace ? PACE_DURATION_SECONDS[pace] : 60;
 
   // Generated once on mount — stable for the whole session.
@@ -85,7 +89,15 @@ export function useTypingGame(pace: Pace): TypingGameState {
 
     setResult({ rawWpm, accuracy, errors, score, totalChars: correct + errors });
     setIsFinished(true);
-  }, [setResult]);
+
+    saveScoreToLeaderboard({
+      username,
+      country,
+      score,
+      wpm: rawWpm,
+      accuracy,
+    });
+  }, [setResult, username, country]);
 
   const startTimer = useCallback(() => {
     if (timerStartedRef.current) return;
@@ -129,11 +141,13 @@ export function useTypingGame(pace: Pace): TypingGameState {
         isErrorRef.current = false;
         setTypedIndex(typedIndexRef.current);
         setIsError(false);
+        playTypeClick();
       } else {
         // Count one error per distinct mistake — do not re-count while the
         // user holds a wrong key (isErrorRef guards against onChange repeats).
         if (!isErrorRef.current) {
           errorsRef.current += 1;
+          playErrorSound();
         }
         isErrorRef.current = true;
         setIsError(true);

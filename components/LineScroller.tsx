@@ -8,6 +8,8 @@ export interface LineScrollerProps {
   text: string;
   /** How many characters (from the start of `text`) have been revealed. */
   revealedCount: number;
+  /** Absolute character index (same space as revealedCount) that should render red. */
+  errorIndex?: number;
   /** Number of words per line. Default 5. */
   wordsPerLine?: number;
   className?: string;
@@ -40,6 +42,7 @@ const LINE_HEIGHT = 75;
 export default function LineScroller({
   text,
   revealedCount,
+  errorIndex,
   wordsPerLine = 5,
   className,
 }: LineScrollerProps) {
@@ -72,6 +75,14 @@ export default function LineScroller({
             line.text.length
           );
 
+          const lineEnd = line.startOffset + line.text.length;
+          const lineErrorIndex =
+            errorIndex !== undefined &&
+            errorIndex >= line.startOffset &&
+            errorIndex < lineEnd
+              ? errorIndex - line.startOffset
+              : undefined;
+
           // Only the active line and the one below are in the visible window.
           // Dim everything except the active line.
           const isActive = idx === activeIndex;
@@ -91,7 +102,11 @@ export default function LineScroller({
                 visibility: isVisible ? "visible" : "hidden",
               }}
             >
-              <WordReveal text={line.text} revealedCount={lineRevealed} />
+              <WordReveal
+                text={line.text}
+                revealedCount={lineRevealed}
+                errorIndex={lineErrorIndex}
+              />
             </div>
           );
         })}
